@@ -39,10 +39,10 @@ Go down the tree. The first match is the answer.
 A rebase or merge stops on a conflict ─────────► resolve-conflicts
 File or track work for later (idea, bug) ──────► /issue
 Branch has a merged PR ────────────────────────► /cleanup
-Branch has a draft PR ─────────────────────────► /ship
+Branch has a draft PR ─────────────────────────► /deliver
 Branch has an open PR ─────────────────────────► you merge, then /cleanup
 Something is broken (error, Sentry, bug) ──────► /diagnose
-fix/ branch with commits, no PR ───────────────► /ship
+fix/ branch with commits, no PR ───────────────► /deliver
 Spec issue with open tickets ──────────────────► /build <ticket with no open blocker>
 Any other ticket or task, or a small change ───► /build <issue or words>
 New idea or feature with stories to settle ────► /spec
@@ -84,13 +84,13 @@ When the user asks for a step out of order, name the command that the flow puts 
 ## The flows
 
 ```text
-Feature:  /spec ──► /build, once per ticket ──► /ship ──► you merge ──► /cleanup
-Ticket:   you write it ──► /build ──► /ship ──► you merge ──► /cleanup
-Bug:      /diagnose ──► /ship ──► you merge ──► /cleanup
+Feature:  /spec ──► /build, once per ticket ──► /deliver ──► you merge ──► /cleanup
+Ticket:   you write it ──► /build ──► /deliver ──► you merge ──► /cleanup
+Bug:      /diagnose ──► /deliver ──► you merge ──► /cleanup
 ```
 
 - Each `/build` works in your session, on one ticket: plan, one approval, build, then `phase-done` for each phase. A hard stop gets the full plan in that session.
 - `/build` picks `tdd`, `refactor` or `diagnose` from the work, or builds directly.
-- `/ship` runs the hard-stop check and pushes a draft PR. Then the one cold read runs while CI does the full check.
+- `/deliver` runs the hard-stop check and pushes a draft PR. Then the one cold read runs while CI does the full check.
 - Every skill runs alone, with no earlier step. `/setup-skills` is optional.
 - Skills with no slash in this file are called by other skills. The user can also run them directly.

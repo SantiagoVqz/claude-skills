@@ -24,7 +24,7 @@ Completion: you have the note `Simplify: <what you cut, and the lines>`, or `Sim
 
 ## 2. Check
 
-Run the typecheck, the lint, and the tests that the diff adds or touches. A run counts when it finished after the last edit, so a run from `tdd` can stand when step 1 changed nothing. Leave the full suite to `/ship`. A failure is yours to fix now.
+Run the typecheck, the lint, and the tests that the diff adds or touches. A run counts when it finished after the last edit, so a run from `tdd` can stand when step 1 changed nothing. Leave the full suite to `/deliver`. A failure is yours to fix now.
 
 Completion: each check passed after the last edit, and you have its last line and exit status.
 
@@ -38,7 +38,7 @@ Completion: each changed file belongs to the plan, or the report names it with i
 
 ## 4. Cold read
 
-Run this step only for the first close of a phase of a multi-file migration or refactor. Other phases wait for the one cold read at `/ship`, and the report says "cold read: at /ship".
+Run this step only for the first close of a phase of a multi-file migration or refactor. Other phases wait for the one cold read at `/deliver`, and the report says "cold read: at /deliver".
 
 Start a subagent with a fresh context. Tell it to call the Skill tool with `verify`, with the criteria of the phase and the phase base as the ref. Give it the shell rules. Fix each hard finding, and run step 2 again. Judgment calls go in the report.
 
@@ -50,7 +50,7 @@ Stage the files of the phase. Run `git reset --soft <phase base>`, and make one 
 
 - `<title> (#<n>)`. In a plan with phases: `<title>: <phase title> (#<n>)`.
 - one line for each criterion of the phase: `<criterion> · <test name, or what you saw>`
-- `Hard stops: <the verdict>`, in the last paragraph, where `hardstop-check.sh` of `/ship` reads it. Any `Co-Authored-By` line goes right below it.
+- `Hard stops: <the verdict>`, in the last paragraph, where `hardstop-check.sh` of `/deliver` reads it. Any `Co-Authored-By` line goes right below it.
 
 Work that `NO-SETUP.md`, in the folder of the `setup-skills` skill, keeps uncommitted skips this step.
 
@@ -58,4 +58,4 @@ Completion: the phase has one commit over its base and `git status` is clean, or
 
 ## Report
 
-One labeled line each, in this order: `Delivered:` what the phase delivered · `Simplify:` the note of step 1 · `Checks:` the last line of each check · `Scope:` each change outside the plan with its reason, or none · `Cold read:` the result, or "at /ship" · `Commit:` hash and subject.
+One labeled line each, in this order: `Delivered:` what the phase delivered · `Simplify:` the note of step 1 · `Checks:` the last line of each check · `Scope:` each change outside the plan with its reason, or none · `Cold read:` the result, or "at /deliver" · `Commit:` hash and subject.

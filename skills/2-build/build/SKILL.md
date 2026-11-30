@@ -7,7 +7,7 @@ argument-hint: "<ticket | spec | words>"
 
 # Build
 
-`/build` takes one ticket to one commit for each phase on a branch, in this session, ready for `/ship`. The user sees the work as it happens, and can change it at any point. It is **light by default**: a short plan and one approval. A hard stop gets the full plan, in this same session.
+`/build` takes one ticket to one commit for each phase on a branch, in this session, ready for `/deliver`. The user sees the work as it happens, and can change it at any point. It is **light by default**: a short plan and one approval. A hard stop gets the full plan, in this same session.
 
 ## 1. Read
 
@@ -111,4 +111,4 @@ These apply in each build, in a worktree or not, and in each subagent prompt:
 
 ## Report
 
-Each criterion with its test, or what you saw · each commit · the checks that ran · the simplify notes · up to three steps for the user to check · next step: `/ship <n>`, or `git push` for release work.
+Each criterion with its test, or what you saw · each commit · the checks that ran · the simplify notes · up to three steps for the user to check · next step: `/deliver <n>`, or `git push` for release work.

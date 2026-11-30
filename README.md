@@ -7,15 +7,15 @@ Each skill runs alone. No skill needs an earlier skill, and `/setup-skills` is o
 ## The flow
 
 ```text
-Feature:  /spec ──► /build, once per ticket ──► /ship ──► you merge ──► /cleanup
-Ticket:   you write it ──► /build ──► /ship ──► you merge ──► /cleanup
-Bug:      /diagnose ──► /ship ──► you merge ──► /cleanup
+Feature:  /spec ──► /build, once per ticket ──► /deliver ──► you merge ──► /cleanup
+Ticket:   you write it ──► /build ──► /deliver ──► you merge ──► /cleanup
+Bug:      /diagnose ──► /deliver ──► you merge ──► /cleanup
 
 Once a week: /retro
 Not sure:    /ask
 ```
 
-`/build` plans and implements one ticket in your session. It is light by default, and it picks the approach from the work: `tdd`, `refactor`, `diagnose`, or a direct build. `/ship` pushes a draft PR, and runs the one cold read of the whole diff while CI does the one full check.
+`/build` plans and implements one ticket in your session. It is light by default, and it picks the approach from the work: `tdd`, `refactor`, `diagnose`, or a direct build. `/deliver` pushes a draft PR, and runs the one cold read of the whole diff while CI does the one full check.
 
 ## Commands
 
@@ -84,11 +84,11 @@ One `/build` takes one ticket to one commit for each phase, in your session. A t
   5. It picks the approach from the work and implements. It delegates to one subagent only for large work.
   6. It runs `phase-done` for each phase, with no question between phases: simplify, scoped checks, a scope check against the plan, and one commit with a `Hard stops:` line. You ask for changes in the chat, and `/ui-check` runs only when you ask.
 - **Output:** one commit for each phase on the branch, and the plan comment on the issue.
-- **Next:** `/ship`.
+- **Next:** `/deliver`.
 
 ### `/verify [ref]`
 
-`/ship` runs it in a subagent as the cold read. `phase-done` also runs it after a phase of a multi-file migration or refactor. You can run it on any diff.
+`/deliver` runs it in a subagent as the cold read. `phase-done` also runs it after a phase of a multi-file migration or refactor. You can run it on any diff.
 
 - **Input:** a diff, and the criteria of its issue.
 - **Checks:** it runs the typecheck, lint, build and the tests that the diff touches. It runs the full suite when the caller asks, or when you run it. It skips the checks that the caller says CI runs. It checks the diff against the criteria and the spec's seams, then against the repo's written rules and a list of code smells.
@@ -102,7 +102,7 @@ It runs only when you ask. Each run starts a dev server.
 - **Data:** when the database lacks the rows that the flow needs, it makes the fewest rows, through the seed script or the API.
 - **Output:** the flow before the run, then a "Verified" list, one line per step, and a "Check yourself" list of three steps or fewer. You approve or ask for a change.
 
-### `/ship [issue]`
+### `/deliver [issue]`
 
 It works on any branch with commits.
 
@@ -116,7 +116,7 @@ It works on any branch with commits.
   7. It waits for CI. It reports a failure and fixes nothing.
   8. It marks the PR ready when the cold read is clean and no check failed. Otherwise a draft stays a draft, and the report names what is open.
 - **Output:** one PR with `Closes #<n>`, when the branch has an issue.
-- **Next:** you merge with the method that `/ship` names. Then `/cleanup`.
+- **Next:** you merge with the method that `/deliver` names. Then `/cleanup`.
 
 ### `/cleanup [issue]`
 
@@ -133,11 +133,11 @@ Run it after you merge.
   2. It calls `worktree` to make a fix branch, `fix/<n>-<slug>`, from the trunk. When the repo is not set up for worktrees, it makes the branch in a clean primary checkout, or leaves the fix uncommitted.
   3. It builds a feedback loop that goes red on the bug, and minimises the repro. When a person must reproduce the bug, `/ui-check` tries first, then it asks you one step at a time.
   4. It ranks 3 to 5 hypotheses, and you pick the first one to test. It instruments the code, fixes the cause with a regression test, and cleans up.
-  5. It runs the checks that the fix touches. `/ship` runs the cold read.
+  5. It runs the checks that the fix touches. `/deliver` runs the cold read.
   6. It shows a card: cause, fix and test. You approve, ask for a change, or ask for `/ui-check`.
   7. It squashes the branch into one commit, `Fix <title> (#n)`, with the cause in the message.
 - **Output:** one fix commit. A comment on the issue records the cause.
-- **Next:** `/ship`.
+- **Next:** `/deliver`.
 
 When `/build` calls `diagnose`, steps 1, 2, 5, 6 and 7 do not run. `/build` owns them.
 
@@ -164,9 +164,9 @@ You can run each of these alone. Other skills also call them.
 | `phase-done` | `/build` | Close a phase: simplify, scoped checks, a scope check against the plan, one commit. A cold read only for a multi-file migration or refactor. |
 | `tdd` | `/build` | One red, green cycle per criterion, at the agreed seams, with a commit per green. One refactor pass at the end. |
 | `refactor` | `/build` | Change the structure and keep the behavior, one named step at a time. |
-| `resolve-conflicts` | `/ship` | Resolve a rebase conflict and keep both intents. Ask you only when both sides change the same behavior. |
+| `resolve-conflicts` | `/deliver` | Resolve a rebase conflict and keep both intents. Ask you only when both sides change the same behavior. |
 | `worktree` | `/build`, `/diagnose` | Find or make the worktree, then provision it. |
-| `pr` | `/ship` | Write the PR body: summary, evidence, merge danger. |
+| `pr` | `/deliver` | Write the PR body: summary, evidence, merge danger. |
 
 `prototype` is optional. Run it on its own, or let `/spec` call it when a question needs a demo to answer. It builds each prototype as one Claude artifact, for a UI question and for a logic question.
 
@@ -178,7 +178,7 @@ You can run each of these alone. Other skills also call them.
 | Primary checkout | `/build` uses it when it is clean and on the trunk. |
 | Worktree | `/build` makes one when the checkout is busy, the plan has a migration, or you ask. It has its own folder, dev database fork and test database. |
 
-To build two tickets at the same time, use two sessions. The second session finds the checkout busy and makes a worktree. `EnterWorktree` keeps a session in one worktree. A ticket sees the changes of another ticket only after that ticket merges, and `/ship` rebases onto the trunk.
+To build two tickets at the same time, use two sessions. The second session finds the checkout busy and makes a worktree. `EnterWorktree` keeps a session in one worktree. A ticket sees the changes of another ticket only after that ticket merges, and `/deliver` rebases onto the trunk.
 
 ## Labels
 
@@ -206,7 +206,7 @@ skills/
 ├── 1-define/   spec, interview, prototype
 ├── 2-build/    build, phase-done, tdd, refactor, resolve-conflicts, diagnose
 ├── 3-verify/   verify, ui-check
-├── 4-ship/     ship, pr, cleanup
+├── 4-ship/     deliver, pr, cleanup
 └── support/    ask, issue, research, setup-skills, worktree, retro, writing-for-agents, unslop, brief, wizard
 ```
 

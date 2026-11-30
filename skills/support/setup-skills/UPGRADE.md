@@ -24,7 +24,7 @@ Completion: the user picked Approve.
 
 ## 3. Apply
 
-Make a linked worktree from the trunk on the branch `fix/upgrade-skills`, and make each change to a tracked file there. Run `upgrade-engine.sh scripts/provision.sh --apply` there. Commit the changes there. The next step is `/ship`.
+Make a linked worktree from the trunk on the branch `fix/upgrade-skills`, and make each change to a tracked file there. Run `upgrade-engine.sh scripts/provision.sh --apply` there. Commit the changes there. The next step is `/deliver`.
 
 **Port move.** Change the port in the compose file or `DB_PORT`, whichever holds it. Then change each gitignored env file that holds the old port, in the primary and in each linked worktree. Run `git worktree list` to find them. Change only the port, and print no value from an env file. Stamped database URLs hold the port too.
 

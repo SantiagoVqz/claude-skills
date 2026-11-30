@@ -122,7 +122,7 @@ Completion: `git grep` finds no debug prefix, the loop is green, and no throwawa
 
 ## 9. Check (not under `/build`)
 
-Run the typecheck, the lint, and the tests that the fix adds or touches. `/ship` runs the one cold read and the full check.
+Run the typecheck, the lint, and the tests that the fix adds or touches. `/deliver` runs the one cold read and the full check.
 
 Completion: each check passed after the last change.
 
@@ -160,4 +160,4 @@ Redact each secret in each command, output and artifact that you show: write `<R
 
 ## Report
 
-Issue · cause · commit, or the changed files when the work is uncommitted · missing seam, if any · each workaround and each issue filed for a fault outside the bug · each fallback from `NO-SETUP.md` · next step: `/ship <n>`, or the next step that `NO-SETUP.md` gives.
+Issue · cause · commit, or the changed files when the work is uncommitted · missing seam, if any · each workaround and each issue filed for a fault outside the bug · each fallback from `NO-SETUP.md` · next step: `/deliver <n>`, or the next step that `NO-SETUP.md` gives.
