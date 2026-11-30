@@ -7,7 +7,7 @@ argument-hint: "[issue]"
 
 # Cleanup
 
-`/cleanup` runs after the user merges a PR from `/ship`. It ends with the issues in the right state, the worktree and branches gone, and the primary checkout on the latest trunk. It deletes nothing before the gate passes.
+`/cleanup` runs after the user merges a PR from `/deliver`. It ends with the issues in the right state, the worktree and branches gone, and the primary checkout on the latest trunk. It deletes nothing before the gate passes.
 
 Run it from the primary checkout. When the session is in a worktree, call `ExitWorktree` with `keep` first. When `ExitWorktree` says that no session is active, the session went into the worktree with `cd`: run `cd` to the first path of `git worktree list`, which is the primary checkout. When the session is still not in the primary checkout, stop, and tell the user to run `/cleanup` in a session there.
 
@@ -23,7 +23,7 @@ Run `gh pr list --head <branch> --state all --json number,url,state,body`.
 
 - **A merged PR**: go on. Read its merge commit with `gh pr view <pr> --json mergeCommit`. When that commit has two parents (`git cat-file -p <commit>` after a fetch), the PR merged with a merge commit. When the merge line of the PR body names another method, name the difference in the report.
 - **An open PR**: stop, and give its URL.
-- **No PR**: stop. The next step is `/ship`.
+- **No PR**: stop. The next step is `/deliver`.
 
 Completion: the branch has a merged PR.
 

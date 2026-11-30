@@ -1,6 +1,6 @@
 ---
 name: verify
-description: "Review a diff against its ticket and the repo's standards, and report hard findings and judgment calls. Use when /ship or /phase-done asks for a cold read, or the user asks to verify a diff."
+description: "Review a diff against its ticket and the repo's standards, and report hard findings and judgment calls. Use when /deliver or /phase-done asks for a cold read, or the user asks to verify a diff."
 argument-hint: "[issue] [ref]"
 metadata:
   credits:

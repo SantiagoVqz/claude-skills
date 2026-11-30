@@ -1,12 +1,12 @@
 ---
-name: ship
-description: "Open the PR for a built branch: rebase on the trunk, check the hard stops, push a draft PR, run one cold read of the whole diff while CI runs, write the body, and mark the PR ready. Use when the user runs /ship, or asks to push fixes to a PR."
+name: deliver
+description: "Open the PR for a built branch: rebase on the trunk, check the hard stops, push a draft PR, run one cold read of the whole diff while CI runs, write the body, and mark the PR ready. Use when the user runs /deliver, or asks to push fixes to a PR."
 argument-hint: "[issue]"
 ---
 
-# Ship
+# Deliver
 
-`/ship` turns a built branch into one PR that the team can read. It pushes a draft first, so that CI is the one full check of the code and the cold read runs next to it. It works on any branch with commits, with no earlier skill needed. It ends with the PR open, CI finished, and a short summary for the user. The merge is always the user's, with the method that step 1 finds.
+`/deliver` turns a built branch into one PR that the team can read. It pushes a draft first, so that CI is the one full check of the code and the cold read runs next to it. It works on any branch with commits, with no earlier skill needed. It ends with the PR open, CI finished, and a short summary for the user. The merge is always the user's, with the method that step 1 finds.
 
 In a worktree, follow the shell rules of the `build` skill.
 

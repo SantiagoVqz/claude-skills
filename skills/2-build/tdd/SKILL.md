@@ -57,7 +57,7 @@ Read `git diff <base>...HEAD` in full. The base is `git merge-base origin/<trunk
 
 Remove duplication, fix names, and move code to where it belongs. Commit each change: `Refactor: <what>`. Run the test files of each change after it. Formatting is the linter's job, so a format change is no refactor.
 
-Then run the repo's formatter and lint on the diff, and commit any change: `Format: <files>`. Then run the tests: the test files that the work adds or changes, and each test file that imports a module that it changes. When `/build` started you, stop there, because `/ship` runs the full check once. When you run on your own, run the full suite once. Wait for each result.
+Then run the repo's formatter and lint on the diff, and commit any change: `Format: <files>`. Then run the tests: the test files that the work adds or changes, and each test file that imports a module that it changes. When `/build` started you, stop there, because `/deliver` runs the full check once. When you run on your own, run the full suite once. Wait for each result.
 
 Completion: the formatter and lint pass, the tests that this step names passed after the last change, and each run has finished. A run in the background counts only when its result is in. You have no more changes to make.
 
